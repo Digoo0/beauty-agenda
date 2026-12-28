@@ -9,13 +9,17 @@ const placeholders = [
 
 export function Gallery() {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+    <div className={GALLERY.length === 1 ? 'mx-auto max-w-3xl' : 'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3'}>
       {GALLERY.map((item, i) => (
         <figure
           key={i}
           className={`group relative overflow-hidden rounded-2xl shadow-soft ${
             // com número ímpar de fotos, a primeira ocupa a linha toda no celular
-            GALLERY.length % 2 && i === 0 ? 'col-span-2 aspect-[4/3] lg:col-span-1 lg:aspect-[4/5]' : 'aspect-[4/5]'
+            GALLERY.length === 1
+              ? 'aspect-[16/10]'
+              : GALLERY.length % 2 && i === 0
+                ? 'col-span-2 aspect-[4/3] lg:col-span-1 lg:aspect-[4/5]'
+                : 'aspect-[4/5]'
           }`}
         >
           {item.src ? (

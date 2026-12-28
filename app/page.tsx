@@ -40,7 +40,7 @@ export default function Home() {
             <SectionTitle
               eyebrow="Portfólio"
               title="Trabalhos recentes"
-              subtitle="Cada olhar é único. Veja alguns resultados realizados no estúdio."
+              subtitle="Cada olhar é único. Veja um resultado feito no estúdio."
             />
             <Gallery />
           </div>

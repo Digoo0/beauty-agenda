@@ -86,6 +86,7 @@ export function ServicesGrid() {
                   src={asset(info.image)}
                   alt={s.name}
                   loading="lazy"
+                  style={info.position ? { objectPosition: info.position } : undefined}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
               ) : (

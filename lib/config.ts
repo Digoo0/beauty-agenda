@@ -1,12 +1,13 @@
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 /** Prefixa caminhos de /public com o basePath (necessário no GitHub Pages). */
-export const asset = (path?: string) => (path ? `${BASE_PATH}${path}` : undefined);
+export const asset = (path?: string) =>
+  !path ? undefined : /^https?:\/\//.test(path) ? path : `${BASE_PATH}${path}`;
 
 export const STUDIO = {
-  name: process.env.NEXT_PUBLIC_STUDIO_NAME || 'Bordô Studio',
+  name: process.env.NEXT_PUBLIC_STUDIO_NAME || 'Muza Beauty Studio',
   tagline: 'Sobrancelhas & Cílios',
-  whatsapp: (process.env.NEXT_PUBLIC_STUDIO_WHATSAPP || '').replace(/\D/g, ''),
+  whatsapp: (process.env.NEXT_PUBLIC_STUDIO_WHATSAPP || '5521971231552').replace(/\D/g, ''),
   instagram: (process.env.NEXT_PUBLIC_STUDIO_INSTAGRAM || '').replace('@', ''),
   address: process.env.NEXT_PUBLIC_STUDIO_ADDRESS || '',
   email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || '',
@@ -52,15 +53,30 @@ export const HIGHLIGHTS: { icon: 'sparkle' | 'leaf' | 'shield' | 'heart'; title:
   { icon: 'heart', title: 'Atendimento exclusivo', text: 'Pensado para você' },
 ];
 
-/** Descrição e foto de cada serviço, pelo nome cadastrado no Supabase. */
-export const SERVICE_INFO: Record<string, { description: string; image?: string }> = {
+/**
+ * Descrição e foto de cada serviço, pelo nome cadastrado no Supabase.
+ * `image` aceita um arquivo de /public (ex.: '/gallery/foto.jpg') ou uma URL completa.
+ * `position` ajusta o enquadramento (CSS object-position, ex.: '50% 20%' = mostra mais o topo).
+ */
+export const SERVICE_INFO: Record<string, { description: string; image?: string; position?: string }> = {
   'Brow Lamination': {
     description: 'Fios alinhados, com volume e definição por semanas.',
     image: '/gallery/brow-lamination-3.jpg',
   },
-  'Lash Lifting': { description: 'Curvatura e alongamento dos seus cílios naturais.' },
-  'Design de Sobrancelhas (sem henna)': { description: 'Desenho sob medida para a harmonia do seu rosto.' },
-  'Design + Henna': { description: 'Design personalizado com henna para preencher falhas.' },
+  'Lash Lifting': {
+    description: 'Curvatura e alongamento dos seus cílios naturais.',
+    image: '/gallery/lash-lifting.jpg', // antes e depois
+  },
+  'Design de Sobrancelhas (sem henna)': {
+    description: 'Desenho sob medida para a harmonia do seu rosto.',
+    image: '/gallery/sem-henna.jpg',
+    position: '50% 100%', // mostra a metade de baixo (depois)
+  },
+  'Design + Henna': {
+    description: 'Design personalizado com henna para preencher falhas.',
+    image: '/gallery/henna.jpg',
+    position: '50% 85%', // foca na sobrancelha de baixo
+  },
 };
 
 export const ABOUT = {
@@ -91,7 +107,5 @@ export const TESTIMONIALS: { name: string; text: string; rating: number }[] = []
  * (ex.: '/gallery/brow-1.jpg'). Sem `src`, um placeholder elegante é exibido.
  */
 export const GALLERY: { src?: string; title: string }[] = [
-  { src: '/gallery/brow-lamination-1.jpg', title: 'Brow Lamination' },
   { src: '/gallery/brow-lamination-2.jpg', title: 'Brow Lamination' },
-  { src: '/gallery/brow-lamination-3.jpg', title: 'Brow Lamination' },
 ];
