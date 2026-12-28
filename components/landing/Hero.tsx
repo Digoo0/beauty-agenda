@@ -11,6 +11,9 @@ export function Hero() {
 
       <div className="container-page relative grid items-center gap-12 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-20 lg:pt-20">
         <div className="animate-fade-up text-center lg:text-left">
+          <p className="font-serif text-3xl tracking-wide text-wine-800 sm:text-4xl">{STUDIO.name}</p>
+          <p className="mt-2 text-[11px] uppercase tracking-[0.32em] text-gold-600">{STUDIO.tagline}</p>
+          <div className="gold-rule mx-auto my-7 lg:mx-0" />
           <p className="font-serif text-xl italic text-gold-600 sm:text-2xl">{HERO.script}</p>
           <h1 className="mt-4 text-5xl leading-[1.02] text-wine-800 sm:text-6xl lg:text-7xl">
             {HERO.titleLines.map((l) => (

@@ -170,7 +170,7 @@ export default function AgendarPage() {
     <div className="min-h-dvh pb-16">
       <header className="border-b border-beige-200/70 bg-cream/85 backdrop-blur-md">
         <div className="container-page flex h-16 items-center justify-between sm:h-20">
-          <Logo />
+          <Logo compact />
           <Link href="/" className="text-sm text-ink/60 hover:text-wine-700">
             ← Voltar
           </Link>

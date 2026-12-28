@@ -67,7 +67,7 @@ export default function AdminPage() {
       <div className="min-h-dvh bg-cream pb-24">
         <header className="sticky top-0 z-30 border-b border-beige-200 bg-cream/90 backdrop-blur-md">
           <div className="container-page flex h-16 items-center justify-between">
-            <Logo href="/admin" />
+            <Logo href="/admin" compact />
             <div className="flex items-center gap-3">
               <span className="hidden text-xs text-ink/50 sm:inline">{session.user.email}</span>
               <button onClick={signOut} disabled={signingOut} className="btn-ghost btn-sm">

@@ -19,7 +19,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-beige-200/70 bg-cream-50/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4 sm:h-20">
-        <Logo />
+        <Logo compact />
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Seções">
           {NAV.map((n) => (
@@ -30,10 +30,8 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          <Link href="/agendar" className="btn-primary btn-sm whitespace-nowrap px-3.5 min-[400px]:px-4 sm:px-6 sm:py-3 sm:text-sm">
-            <CalendarIcon className="hidden h-4 w-4 sm:block" />
-            <span className="sm:hidden">Agendar</span>
-            <span className="hidden sm:inline">Agendar Horário</span>
+          <Link href="/agendar" className="btn-primary btn-sm whitespace-nowrap sm:px-6 sm:py-3 sm:text-sm">
+            <CalendarIcon className="h-4 w-4" /> Agendar Horário
           </Link>
           <button
             type="button"
