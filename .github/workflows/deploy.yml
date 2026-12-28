@@ -28,6 +28,7 @@ jobs:
       NEXT_PUBLIC_STUDIO_WHATSAPP: ${{ vars.STUDIO_WHATSAPP }}
       NEXT_PUBLIC_STUDIO_INSTAGRAM: ${{ vars.STUDIO_INSTAGRAM }}
       NEXT_PUBLIC_STUDIO_ADDRESS: ${{ vars.STUDIO_ADDRESS }}
+      NEXT_PUBLIC_STUDIO_EMAIL: ${{ vars.STUDIO_EMAIL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

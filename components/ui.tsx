@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Ornament } from './icons';
 
 export function Spinner({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -46,7 +47,7 @@ export function SectionTitle({ eyebrow, title, subtitle }: { eyebrow: string; ti
     <div className="mx-auto mb-10 max-w-xl text-center sm:mb-14">
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="mt-3 text-4xl text-wine-800 sm:text-5xl">{title}</h2>
-      <div className="gold-rule mx-auto mt-5" />
+      <Ornament className="mx-auto mt-4 h-3 w-16 text-gold-500" />
       {subtitle && <p className="mt-5 text-ink/70">{subtitle}</p>}
     </div>
   );
