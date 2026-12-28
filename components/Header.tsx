@@ -29,14 +29,16 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href="/agendar" className="btn-primary btn-sm whitespace-nowrap sm:px-6 sm:py-3 sm:text-sm">
-            <CalendarIcon className="hidden h-4 w-4 sm:block" /> Agendar Horário
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Link href="/agendar" className="btn-primary btn-sm whitespace-nowrap px-3.5 min-[400px]:px-4 sm:px-6 sm:py-3 sm:text-sm">
+            <CalendarIcon className="hidden h-4 w-4 sm:block" />
+            <span className="sm:hidden">Agendar</span>
+            <span className="hidden sm:inline">Agendar Horário</span>
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full text-wine-700 hover:bg-beige-100 lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full sm:h-10 sm:w-10 text-wine-700 hover:bg-beige-100 lg:hidden"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
           >

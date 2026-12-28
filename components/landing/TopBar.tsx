@@ -19,7 +19,8 @@ export function TopBar() {
         </span>
         <span className="flex items-center gap-2">
           <SparkleIcon className="h-3.5 w-3.5 text-gold-300" />
-          Agende online a qualquer hora — confirmação na hora
+          <span className="min-[400px]:hidden">Agende online · confirmação na hora</span>
+          <span className="hidden min-[400px]:inline">Agende online a qualquer hora — confirmação na hora</span>
         </span>
         <span className="hidden md:flex">
           {phoneDisplay ? (

@@ -9,6 +9,7 @@
   }
   body {
     @apply bg-cream font-sans text-ink antialiased;
+    overflow-x: clip; /* rede de segurança contra vazamento lateral (não quebra o sticky) */
   }
   h1,
   h2,
